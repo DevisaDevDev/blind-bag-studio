@@ -579,4 +579,10 @@ with gr.Blocks(title="Blind Bag Studio", theme=gr.themes.Soft(primary_hue="purpl
   bb_app.load(None, None, None, js=BB_JS_3D)
 
 import os
-bank_app.launch(server_name="0.0.0.0", server_port=int(os.environ.get("PORT", 8080)))
+
+bb_app.launch(
+    server_name="0.0.0.0",
+    server_port=int(os.environ.get("PORT", 8080)),
+    ssr_mode=False,
+)
+

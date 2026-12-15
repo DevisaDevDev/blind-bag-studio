@@ -1143,41 +1143,36 @@ with gr.Blocks(
       [st, b_dd, dex_radio],
       outs,
   )
-  sell1_btn.click(
-      lambda s, c, df: bb_render_full(bb_sell(s, c, 1)[0], df, True),
+    sell_all_btn.click(
+      lambda s, c, df: bb_render_full(bb_sell(s, c, "all")[0], df, True),
       [st, sell_dd, dex_radio],
       outs,
   )
-  sell_all_btn.click(
-      lambda s, c, df: bb_render_full(bb_sell(s, c, "all")[0], df, True),
-[st, sell_dd, dex_radio],
-outs,
-)
-sell_com_btn.click(
-lambda s, df: bb_render_full(bb_sell_bulk(s, "commons")[0], df, True),
-[st, dex_radio],
-outs,
-)
-sell_dup_btn.click(
-lambda s, df: bb_render_full(bb_sell_bulk(s, "dupes")[0], df, True),
-[st, dex_radio],
-outs,
-)
-ch_btn.click(
-lambda s, m, df: bb_render_full(bb_chat(s, m)[0], df, True),
-[st, ch_in, dex_radio],
-outs,
-)
-gf_btn.click(
-lambda s, f, c, df: bb_render_full(bb_gift(s, f, c)[0], df, True),
-[st, gf_u, gf_dd, dex_radio],
-outs,
-)
-dp_btn.click(bb_deposit, [st], [st, my_b, dp_out])
-bb_app.load(None, None, None, js=BB_JS_3D)
-bb_app.launch(
-server_name="0.0.0.0",
-server_port=int(os.environ.get("PORT", 8080)),
-ssr_mode=False,
-)
+  sell_com_btn.click(
+      lambda s, df: bb_render_full(bb_sell_bulk(s, "commons")[0], df, True),
+      [st, dex_radio],
+      outs,
+  )
+  sell_dup_btn.click(
+      lambda s, df: bb_render_full(bb_sell_bulk(s, "dupes")[0], df, True),
+      [st, dex_radio],
+      outs,
+  )
+  ch_btn.click(
+      lambda s, m, df: bb_render_full(bb_chat(s, m)[0], df, True),
+      [st, ch_in, dex_radio],
+      outs,
+  )
+  gf_btn.click(
+      lambda s, f, c, df: bb_render_full(bb_gift(s, f, c)[0], df, True),
+      [st, gf_u, gf_dd, dex_radio],
+      outs,
+  )
+  dp_btn.click(bb_deposit, [st], [st, my_b, dp_out])
+  bb_app.load(None, None, None, js=BB_JS_3D)
 
+bb_app.launch(
+    server_name="0.0.0.0",
+    server_port=int(os.environ.get("PORT", 8080)),
+    ssr_mode=False,
+)
